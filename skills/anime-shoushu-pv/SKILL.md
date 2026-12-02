@@ -1,91 +1,101 @@
 ---
 name: anime-shoushu-pv
-description: End-to-end autonomous production of high-craft 2D anime hand-drawn music videos (手书 / PV / 有限动画 MV) with adaptive technique-selection logic, canon verification, pro-grade anime editing & camera techniques, pixel-locked multi-frame character acting, true foreground/background Alpha Matting + inpainting 2.5D parallax, TPS + Verlet secondary physics, optical-flow in-betweens, and strict Anti-PPT quality control. Use whenever the user asks to make a 二次元手书, anime hand-drawn PV, fan MV, limited-animation music video, or requests anti-slideshow 2D animation synced to audio.
+description: Director-level autonomous production of high-craft 2D anime hand-drawn music videos (手书 / 手描きMAD / 有限动画 PV / 歌词PV) with anti-cookie-cutter creative routing, real Japanese anime Satsuei (撮影処理) compositing techniques (T-Light, Color Trace, Para atmospheric gradients, Diffusion), pro-grade editing & onomatopoeia easing, adaptive engine selection (Python OpenCV/SciPy or WebGL2/Canvas2D or Blender/I2V hybrid), pixel-locked multi-frame character acting, true FG/BG 2.5D parallax, TPS + Verlet physics, optical-flow in-betweens, and strict Anti-PPT QC. Use whenever the user asks to make a 二次元手书, anime hand-drawn PV, fan MV, Vocaloid lyric PV, or high-craft 2D animation synced to audio.
 ---
 # anime-shoushu-pv
 
-Autonomously direct, illustrate, animate, edit, verify, and master high-craft 2D anime hand-drawn PVs (二次元手书) synced to music. Rather than blindly applying every effect to every shot, this skill parses the user's exact creative requirements and routes each scene to the optimal combination of deterministic 2D animation, generative cel keyframes, and cinematic editing techniques.
+A director-level creative and technical skill for producing high-craft 2D anime hand-drawn PVs (二次元手书 / 手描きMAD / 有限动画 MV). This is NOT a rigid assembly-line template. Every project starts from the song's emotional architecture and the user's exact brief, dynamically selecting the visual language, rendering engine, animation craft, Japanese anime compositing ("Satsuei" / 撮影処理) recipe, and editing rhythm that serve the story best.
 
-## When to Use
+## Core Philosophy: Anti-Assembly-Line Craft (反流水线原则)
 
-- The user asks to create a Bilibili/Douyin-style 二次元手书, anime fan PV, or limited-animation MV synced to a song or audio track.
-- The user wants genuine 2D character acting (blinks, micro-expressions, hand clasps, combat impacts, cloak/hair physics) rather than static pan/zoom slideshows.
-- The user needs strict canon accuracy for character outfits, props, and story beats, plus frame-by-frame visual and bitstream QC.
+- **Never default to a fixed look**: Do not force monochrome spot-color, one fixed subtitle bar, or the same 3 transitions onto every project. Derive palette, ink texture, aspect ratio (`16:9` Bilibili master vs. `9:16` Douyin/Shorts vertical re-layout), typography, and pacing directly from the user's request and the song's mood.
+- **Divide hand-drawn acting vs. compositing intelligently (作画与摄影的分工)**: Reserve multi-frame cel generation for organic human performance (blinks, micro-expressions, hand clasps, turns, hair/cloth arcs, water/fire). Delegate rigid motion, 2.5D depth parallax, lighting integration, and speed-ramps to deterministic code compositing.
+- **Contrast of Stillness and Motion (静与动的对比)**: Constant non-stop camera drift feels like a cheap slideshow. A deliberate held stillness or musical dead-stop hard cut followed by an explosive 12fps action beat carries far more emotional weight than nonstop pan/zoom.
+- **Honest capability boundaries**: If specialized tools (Blender, SAM, PyTorch, or locally exportable I2V) are absent in the runtime, substitute deterministic equivalents (OpenCV/SciPy or Canvas2D/WebGL2) and state the exact technical boundary transparently.
 
-## Adaptive Technique-Selection Logic (需求路由与技术组合逻辑)
+## Stage 1: Creative Intake & Adaptive Tech-Stack Routing (需求诊断与技术组合逻辑)
 
-Before generating assets or writing render code, analyze the user's request across four axes: **Genre/Emotion**, **Visual Style**, **Audio BPM/Structure**, and **Deliverable Scope**. Use the decision matrix below to select the right combination of techniques per scene (never stack all effects mechanically):
+Parse the user's brief across 5 axes before making any asset or code: **1. Narrative & Genre**, **2. Art Style & Aspect Ratio**, **3. Musical Structure & BPM**, **4. Acting vs. Typography Ratio**, and **5. Deliverable Scope**. Then combine modules from the routing matrix below per scene:
 
-| User Requirement / Scene Type | Cadence & Frame Motion | Layering & Physics | Editing & Camera Language | Typography & FX |
+### A. Project Archetype Routing
+
+| User Request / PV Archetype | Primary Rendering Engine | Art & Layering Strategy | Core Motion & Cadence | Signature Editing & Satsuei Recipe |
 | :--- | :--- | :--- | :--- | :--- |
-| **Emotional / Dialogue / Tear-Jerker (抒情/文戏/双向救赎)** | 8fps (1s3) quiet holds + pixel-locked micro-expression pairs (blink, tear, smile, hand clasp) + bidirectional Farneback optical flow | True FG/BG Alpha Matting + `cv2.inpaint` 2.5D parallax (`0.76x` BG / `1.00x` FG) + gentle low-amp TPS breathing & Verlet hair drift | Slow Bézier push-in/pull-out, OTS -> ECU shot progression, smooth dissolve or soft flash on chorus entry | Subtle volumetric light shafts, slow petals/snow, vertical novel quotes, synced bilingual bottom lyrics |
-| **High-BPM Action / Battle / Sakuga (高燃/打斗/作画向)** | 12fps (1s2) or 24fps (1s1) impact beats + 4-6 key pose cels + crisp 1-frame cel snaps (avoid optical flow on wide limb/cloak sweeps) + smear/afterimage trails | Strong foreground-only TPS + high-amplitude Verlet wind/cloak physics driven by audio spectral flux + pinned ground anchors | Kick-locked hard cuts, Whip Pan (horizontal motion blur), Diagonal Ink-Slash Wipe, slight camera roll + beat-synced shake | Chromatic aberration (RGB split) on heavy snare/kick hits, fast embers/sparks, kinetic impact stamps |
-| **Psychological / Horror / Suspense (黑深残/悬疑/轮回)** | Erratic 1s3 -> 1s1 stutter snaps + pixel-locked pupil-dilation / shock pairs | High-contrast ink matte + jittering 8fps pencil boil + tight claustrophobic framing | Sudden Dutch tilt, rapid zoom-in punch on bass drop, 1-frame negative color inversion on peak transients | Strobe single-character stamps, scratchy red/black ink-line bursts, zero glossy particles |
-| **Minimalist Monochrome + Spot Color (极简黑白点彩手书)** | 8fps/12fps mixed cadence + subtle 8fps hand-drawn pencil boil on foreground ink | Warm-paper distance Alpha Matting (`#F6F4EF`) + `cv2.inpaint(INPAINT_TELEA)` clean paper BG | Clean negative-space composition, Bird's-Eye isolation shots, Horizontal Shutter Wipes for chapter shifts | Strictly 2-3 flat spot colors, negative-space English watermarks, zero AI gradients or borders |
-| **Full-Color Light-Novel / Cinematic MV (全彩厚涂/电影感)** | Smooth 12fps acting loops + restrained optical flow on facial transitions | Edge/depth-guided foreground separation (or SAM if available) + pronounced 2.5D depth parallax | Rack focus (subtle BG Gaussian blur), slow crane/orbit perspective yaw, match-cut transitions | Color-graded volumetric shafts, subtle film vignette & grain, clean cinema letterbox bars |
-| **Fast Animatic / Draft Review (动态分镜预演)** | 1-2 keyframes per cut on exact beat grid (skip multi-frame cel generation first) | Flat 2D camera blocking only (skip heavy TPS/optical flow until pacing is approved) | Exact cut timestamps, rough transition markers, synced audio + lyrics | Draft chapter labels & beat markers for user sign-off |
+| **Narrative / Emotional Character PV (剧情向/双向救赎/催泪手书)** | Python (`OpenCV` + `SciPy` + `PIL` + `FFmpeg`) | Canon-verified base art + pixel-locked micro-expression cels + true FG/BG Alpha Matting & `cv2.inpaint` | 8fps (1s3) quiet holds + bidirectional Farneback optical flow on blinks/tears/hands + gentle 2.5D parallax (`0.76x` BG / `1.00x` FG) + soft TPS/Verlet breathing | T-Light backlight halation, soft Diffusion bloom, Para atmospheric color tinting, OTS -> ECU shot progression, smooth dissolves on vocal swells |
+| **High-BPM Action / Battle / Sakuga PV (高燃/打斗/作画向)** | Python (`OpenCV` + `SciPy` + `FFmpeg`) or hybrid Blender toon-3D proxy | 4-6 key-pose action cels per climax + separated foreground/effect planes | 12fps (1s2) / 24fps (1s1) impact beats + `cv2.matchTemplate` head-aligned 1-frame cel snaps (zero ghosting) + smear frames + 20% action afterimage trails | Kick-locked hard cuts, Whip Pans, Diagonal Ink-Slash Wipes, Radial Blur gaze-pull, RGB chromatic impact shock, spectral-flux Verlet wind/sparks |
+| **Vocaloid / Kinetic-Typography Lyric PV (V家手书/文字PV/氛围向)** | HTML5 Canvas2D / WebGL2 + Playwright + `FFmpeg` (or `PIL` + `OpenCV`) | Stylized flat-color or limited-palette illustrations + decoupled linework/fill layers for instant palette swaps | Crisp beat-locked graphic motion, JIZURA (字面) kinetic lyric choreography, 1s2/1s3 character pose snaps | Dead-stop hard cuts, graphic shape masks, negative-space typography, color-inversion accent frames, rhythmic camera punches |
+| **Psychological / Horror / Loop PV (黑深残/悬疑/轮回)** | Python (`OpenCV` + `SciPy` + `FFmpeg`) | High-contrast ink + pixel-locked shock/pupil-dilation differential pairs | Erratic 1s3 -> 1s1 stutter cadence + amplified 8fps hand-drawn pencil boil | Dutch tilts, sudden zoom punches, 1-frame negative color inversion on bass peaks, strobe single-character stamps, scratchy ink-line bursts |
+| **Minimalist Ink + Spot-Color PV (极简黑白点彩手书)** | Python (`OpenCV` + `SciPy` + `PIL` + `FFmpeg`) | Warm-paper distance Alpha Matting (`#F6F4EF`) + `cv2.inpaint(INPAINT_TELEA)` + strictly 2-3 flat spot colors | Mixed 8fps/12fps cadence + foreground-only 8fps pencil boil + Verlet hair/cloak physics | Negative-space framing, Bird's-Eye isolation shots, Horizontal Shutter Wipes, vertical light-novel quotes, zero AI gloss/gradients |
+| **Full-Color Cinematic / Light-Novel MV (全彩厚涂/剧场版质感)** | Python (`OpenCV` + `SciPy`) + optional SAM / depth map | Edge/depth-guided foreground separation + multi-plane BG/MG/FG depth stack | Restrained optical flow on facial beats + smooth Bézier camera pushes + subtle Verlet foliage/hair | Color Trace (tinted linework), Para gradient shading, rack-focus BG blur, volumetric light shafts, film grain & subtle vignette |
+| **Fast Animatic / Storyboard Preview (动态分镜预演)** | Lightweight Python + `FFmpeg` | 1-2 rough keyframes per cut on exact beat grid | Flat camera blocking + beat markers (defer heavy multi-frame cel generation until user approves pacing) | Exact timestamps, rough transition cues, synced master audio + lyric timing verification |
 
-### Motion Method Selection Rule (防止重影与僵硬的核心判断)
+### B. Motion Method Decision Rule (防止重影与僵硬的核心判断)
 
-- **Subtle displacement (< 5% frame width: blinks, eye shifts, mouth smiles, fingers closing)**: Use **bidirectional Farneback dense optical flow** (`cv2.calcOpticalFlowFarneback`) to synthesize smooth 25%/50%/75% intermediate cels.
-- **Large displacement (> 5% frame width: wide cloak billows, running strides, weapon swings, rapid turnarounds)**: Never crossfade or blindly warp with optical flow (causes double-ghosting). Instead, align the character's head/face via **local upper-head template matching** (`cv2.matchTemplate`) and switch with a **crisp 1-frame traditional limited-animation cel snap** (optionally paired with a 1-frame motion smear or 20% action afterimage trail).
-- **Deterministic vs. Generative Video (I2V / 3D Proxy)**: Prefer deterministic code animation + pixel-locked generated keyframes whenever strict linework stability and local programmatic splicing are required. Use 3D proxy rigs (Blender) or Image-to-Video models only when a shot requires complex 3D camera orbits or continuous full-body choreography AND the environment supports exporting/splicing the generated clip locally.
+- **Subtle local acting (< 5% frame width: blinks, eye darts, smiles, tears, fingers clasping)**: Use **bidirectional Farneback dense optical flow** (`cv2.calcOpticalFlowFarneback`) to generate quantized 25%/50%/75% intermediate cels.
+- **Wide pose or cloth sweeps (> 5% frame width: billowing cloaks, running strides, weapon clashes, rapid turns)**: Never crossfade or blindly warp with optical flow (causes double-ghosting). Align the face/head via **local upper-head template matching** (`cv2.matchTemplate`) and switch with a **crisp 1-frame limited-animation cel snap**, optionally reinforced by a 1-frame motion smear or 15%-20% afterimage trail.
+- **3D Proxy / Generative Video (I2V) Escape Hatch**: Use Blender toon-3D proxies or I2V models ONLY when a shot demands continuous 3D camera orbits or complex full-body choreography AND the runtime can export and splice the clip locally without breaking character/linework consistency.
 
-## Core Technology Catalog (核心技术库)
+## Stage 2: Pro-Grade Anime Compositing ("Satsuei" / 撮影処理) Arsenal
 
-### 1. Art Direction & Layer Separation
+High-craft hand-drawn PVs separate themselves from amateur edits through authentic Japanese anime compositing ("putting character and background into the same light and air"):
 
-- **Canon Cross-Verification**: Always verify character outfits, hairstyles, props, and episode-specific framing via search and reference screenshots before generating base art.
-- **Pixel-Locked Differential Keyframes**: Lock approved base art as the visual reference and edit ONLY the targeted acting region (eyes, hands, cloak, impact sparks) so line weight, proportions, and background never drift.
-- **True FG/BG Alpha Matting + Occlusion Inpainting**: Extract a 4-channel `fg_bgra` foreground cutout (ink + spot colors) and reconstruct a clean `bg_clean` layer via `cv2.inpaint(..., INPAINT_TELEA)` (or SAM when installed). Apply camera motion at `0.76x` parallax to `bg_clean` and `1.00x` parallax to `fg_bgra`.
+- **T-Light / Backlight Halation (透過光 / T光)**: Extract bright background/sky/magic zones, blur heavily, and blend additively (`Screen` / `Add` at 8%-22%) across foreground character silhouettes so light wraps naturally around hair and shoulders.
+- **Color Trace / Tinted Linework (色トレス)**: Instead of harsh pure-black ink everywhere, subtly tint foreground linework near light sources toward warm amber, violet, or sky-blue so characters blend into sunset, snow, or magic scenes.
+- **Para Atmospheric Gradients (グラデ掛け / 空気遠近法)**: Apply subtle directional color-gradient washes across FG/MG/BG planes (warmer highlights above, cooler ambient shadows below; lower contrast on distant layers) to create immediate theatrical depth.
+- **Highlight Diffusion & Film Grain (ディフュージョン)**: Blend a soft-blurred bright-pass copy (`Screen` / `Soft Light` at 8%-15%) plus fine organic paper/film grain to lift harsh digital shadows and unify mixed assets.
+- **Decoupled Line-Art & Fill Palette Control (線画・塗り分離)**: When style permits, separate linework and flat color fills so flashbacks, emotional shifts, or crimson danger states can re-grade the entire scene non-destructively without redrawing cels.
+- **Radial Blur & Slatted Light Flicker (ラジアルブラー / 波チラ)**: Use subtle center-masked radial blur to lock viewer gaze during impact/revelation shots, and gentle oscillating light-band shimmer for sunlit water or foliage.
 
-### 2. Deterministic 2D Animation & Secondary Physics
+## Stage 3: Editing, Camera & Typography Playbook (剪辑、运镜与字效技法)
 
-- **Thin-Plate Spline (TPS) Non-Rigid Mesh Deformation**: Pre-solve exact `scipy.interpolate.RBFInterpolator(..., kernel='thin_plate_spline')` basis weights on a control grid (ground anchors pinned at zero displacement; torso/head breathing; outer hair/cloak/sleeve nodes flexible). Cache fixed-point `cv2.convertMaps(..., cv2.CV_16SC2)` maps for fast rendering.
-- **2D Verlet Spring-Damper Physics**: Drive outer hair, cloak, and sleeve control nodes with a damped harmonic Verlet integrator forced by the audio's real-time STFT spectral flux and low-band kick envelope, quantized to 12fps (1s2) for authentic 2D anime cadence.
-- **8fps Hand-Drawn Pencil Boil**: Cycle 4 subtle low-amplitude displacement noise fields at 8fps (1s3) exclusively on `fg_bgra` so ink lines feel genuinely hand-drawn without warping the paper background.
-- **Action Afterimage Trails (动作残影)**: On high-speed combat or gallop cuts, blend 15%-20% of the previous frame buffer to convey velocity without muddying linework.
+### Onomatopoeia-Driven Easing Curves (用拟声词控制缓急曲线)
 
-### 3. Audio Analysis & Beat Synchronization
+Avoid robotic linear motion. Assign every camera move and graphic element a physical speed curve:
 
-- **Multi-Band Kick & Spectral Flux Extraction**: Decode master audio via `ffmpeg` to 16kHz mono float32; apply a 45-160Hz Butterworth bandpass filter (`scipy.signal.sosfiltfilt`) for kick-drum impact envelopes, and compute positive half-wave STFT spectral flux for vocal/snare/wind energy.
+- **Snap ("シュッ" / 利落切入)**: Cubic ease-out (`1 - (1-u)^4`) - rapid entry that settles smoothly into emotional stillness.
+- **Float ("ふわっ" / 轻盈漂浮)**: Sine ease-in-out (`0.5 - 0.5*cos(pi*u)`) - weightless drift for memories, petals, snow, and slow gazes.
+- **Impact + Overshoot ("ドンッ" / 重击回弹)**: Fast impulse with 2%-4% scale overshoot decaying exponentially (`(1-u)^3`) locked to kick/snare transients.
+- **Dead-Stop ("ピタッ" / 骤停留白)**: Instant velocity freeze when vocals or drums drop out, holding a razor-sharp keyframe for maximum dramatic tension.
 
-## Pro-Grade Editing & Directing Techniques (剪辑与演出技法)
+### Transitions & Cut Grammar
 
-- **Transitions**:
-  - **Match Cut (匹配剪辑)**: Align silhouette, gaze direction, or hand position across consecutive cuts so emotional transitions feel seamless.
-  - **Whip Pan (甩镜转场)**: Slide outgoing/incoming frames across 0.18-0.22s with directional horizontal blur `(35, 1)` on upbeat drum fills.
-  - **Diagonal Ink-Slash Wipe (对角线墨斩)**: Sweep an angled ink-and-paper dividing edge across 0.24-0.28s to punctuate chapter shifts or action clashes.
-  - **Horizontal Shutter Wipe (快门条转场)**: Brief 0.6s translucent dark shutter ribbon carrying chapter title and subtitle over live motion (never halt the video with static black pause cards).
-  - **Impact Flash & Chromatic Shock**: Exponentially decaying white flash (`(1-u)^2`) on chorus drops; 2-6px red/blue horizontal channel shift on heavy impacts.
-- **Camera Language**:
-  - **Cubic Bézier Speed-Ramp**: Use ease-out/ease-in curves (e.g., `0.56*(1-(1-u)^4) + 0.44*u`) instead of linear pan/zoom so every shot has natural camera inertia and settling weight.
-  - **Shot-Scale Rhythm**: Alternate Wide Establishing -> Medium Two-Shot -> Over-the-Shoulder (OTS) -> Extreme Close-Up (ECU) -> Bird's-Eye Isolation to prevent visual fatigue.
-  - **12 Principles of Animation**: Apply anticipation before impacts/hand-clasps, follow-through on cloaks/hair via Verlet lag, and held stillness on emotional peaks.
-- **Story-Integrated Typography**:
-  - **Bottom Synced Bilingual Lyrics**: Semi-transparent cinema bar with subtle fade-in/out (0.16s) rendered via ROI-only compositing.
-  - **Left Vertical Light-Novel Quotes**: Traditional vertical Japanese/Chinese typography sliding in gently during narrative beats.
-  - **Negative-Space Watermarks**: Low-opacity drifting English thematic titles anchored in empty canvas space.
+- **Match Cut (匹配剪辑)**: Align silhouette, gaze line, or hand position across consecutive cuts so narrative leaps feel inevitable.
+- **Whip Pan (甩镜转场)**: 0.18-0.22s directional slide with horizontal motion blur `(35, 1)` on upbeat fills.
+- **Diagonal Ink-Slash Wipe (对角线墨斩)**: 0.24-0.28s angled ink-and-paper dividing edge for chapter shifts or combat clashes.
+- **Horizontal Shutter Wipe (快门条转场)**: 0.6s translucent kinetic band carrying chapter titles over live motion (never break pacing with static mid-song black title cards).
+- **Shot-Scale Rhythm**: Alternate Wide Establishing -> Medium Two-Shot -> OTS -> ECU -> Bird's-Eye Isolation while respecting 180-degree axis consistency.
+- **Story-Integrated Typography**: Choose layout per PV style (bottom synced bilingual cinema lyrics, left vertical light-novel quotes, negative-space drifting watermarks, or full-canvas JIZURA kinetic lyrics).
 
-## Execution Workflow
+## Stage 4: Deterministic Physics, Audio Sync & Rendering Engineering
 
-1. **Requirement Intake & Tech Routing**: Map the user's prompt, song, and style preferences through the Adaptive Technique-Selection Matrix above and lock the storyboard + tech stack.
-2. **Canon Verification & Audio Analysis**: Verify all character outfits/props via search and reference images; extract BPM, kick envelope, spectral flux, and synced lyrics.
-3. **Keyframe & Differential Cel Production**: Generate base keyframes, inspect every single image visually (fix any canon/anatomy/border issues immediately; apply 6% margin crop on edge hairlines), then generate pixel-locked differential acting frames for all core beats.
-4. **Layered Rendering & Mastering**: Run true FG/BG Alpha Matting + `cv2.inpaint`, build optical-flow caches (and head-aligned cel snaps for wide sweeps), render all frames with ROI-only overlay compositing into H.264/AAC MP4 via `ffmpeg`.
-5. **Mandatory Anti-PPT & Bitstream Verification**:
-   - Export and visually inspect `anti_ppt_qc.png`: 4-panel layer separation proof (`Original | Alpha Matte | cv2.inpaint Clean BG | Cutout on Test BG`) + raw character acting sequences with **camera motion OFF and particles/lighting OFF**.
-   - Export and visually inspect `final_audit.png`: 12 keyframes across the full timeline verifying framing, subtitles, and zero ghosting.
-   - Run full bitstream decode verification and deliver ONLY on zero errors:
+1. **Canon & Reference Verification**: Always verify character outfits, hairstyles, props, and episode-specific framing via web search and official reference screenshots before generating base art. Never guess ceremonial or arc-specific outfits.
+2. **Audio Blueprint (`ffmpeg` + `scipy.signal`)**: Decode audio to 16kHz mono float32; extract a 45-160Hz Butterworth bandpass kick envelope (`sosfiltfilt`) for impact cuts/shakes, plus positive half-wave STFT spectral flux to drive wind, hair, and cloak energy.
+3. **True 2.5D Layering & TPS + Verlet Rig**:
+   - Separate `fg_bgra` (Alpha Matting) and `bg_clean` (`cv2.inpaint(INPAINT_TELEA)`).
+   - Pre-solve exact Thin-Plate Spline (`RBFInterpolator(..., kernel='thin_plate_spline')`) basis weights with pinned ground anchors; drive outer hair/cloak/sleeve nodes via a 2D Verlet spring-damper integrator quantized to 12fps (1s2).
+   - Apply TPS + Verlet + 8fps pencil boil exclusively to `fg_bgra` (`1.00x` parallax) while `bg_clean` stays rock-solid at `0.76x` parallax.
+4. **Performance Optimization**: Cache fixed-point `cv2.convertMaps(..., cv2.CV_16SC2)` remap tables and restrict lyric, watermark, and side-quote alpha compositing strictly to their active pixel ROIs (3x-4x faster rendering).
+
+## Stage 5: Mandatory Anti-PPT & Bitstream Verification
+
+Before delivering any final video, execute all three verification gates:
+
+1. **Anti-PPT Proof Sheet (`anti_ppt_qc.png`)**: Visually inspect a composite contact sheet containing:
+   - A 4-panel layer separation proof (`Original | Alpha Matte | cv2.inpaint Clean BG | Cutout on Test BG`).
+   - Raw character acting sequences and optical-flow mid-frames rendered with **camera motion OFF and particles/lighting OFF** to prove character performance stands on its own.
+2. **Timeline Audit Sheet (`final_audit.png`)**: Visually inspect 12 rendered frames spanning the entire song to confirm canon accuracy, Satsuei lighting cohesion, subtitle legibility, and zero ghosting or border hairlines (apply a 6% margin crop if any frame shows edge registration lines).
+3. **Zero-Error Bitstream Check**:
 
 ```bash
 ffmpeg -v error -i output.mp4 -f null -
 ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 output.mp4
 ```
 
+Deliver ONLY when `ffmpeg -v error -i output.mp4 -f null -` produces zero errors. If any defect or ghosting appears, fix the root cause and re-render.
+
 ## Gotchas
 
-- **Concurrent FFmpeg writes corrupt MP4s**: If a render times out, check for stray `ffmpeg` processes and delete the partial MP4 before re-rendering to the same path.
-- **Centroid alignment fails on asymmetric cloaks/weapons**: Always align large-sweep keyframe pairs via local upper-head `cv2.matchTemplate`, never whole-image ink centroids.
-- **Full-frame float32 overlay blending is slow**: Restrict lyric, watermark, and side-quote alpha compositing strictly to their active pixel ROIs and use `CV_16SC2` fixed-point TPS remapping to cut render time by 3x-4x.
-- **Honest capability reporting**: When tools like Blender, SAM, or PyTorch are absent in the environment, substitute deterministic OpenCV/SciPy equivalents and state the boundary transparently.
+- **Concurrent FFmpeg writes corrupt MP4s**: If a render times out, check for stray `ffmpeg` processes and delete any partial output file before re-rendering to the same path.
+- **Centroid alignment fails on asymmetric cloaks/weapons**: Never align wide-sweep keyframe pairs by whole-image ink centroid; always align via local upper-head `cv2.matchTemplate`.
+- **Over-processing ruins hand-drawn charm**: Keep Diffusion, T-Light, and vignette subtle (8%-18%). Effects exist to unify light and emotion, never to bury linework.
+- **No cookie-cutter defaults**: Re-run the Stage 1 Routing Matrix fresh for every new song and user request so each PV has its own artistic identity.

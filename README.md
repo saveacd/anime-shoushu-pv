@@ -1,8 +1,8 @@
 # anime-shoushu-pv
 
-High-craft 2D anime hand-drawn PV (**二次元手书 / 有限动画 MV**) Agent Skill with **adaptive technique-selection routing**, pro-grade anime editing & camera techniques, and strict Anti-PPT verification.
+Director-level 2D anime hand-drawn PV (**二次元手书 / 手描きMAD / 有限动画 MV / 歌词PV**) Agent Skill.
 
-Built to eliminate cheap AI-slideshow ("动态 PPT") artifacts by dynamically matching each scene's narrative intent to the optimal mix of deterministic 2D animation, pixel-locked multi-frame character acting, true foreground/background 2.5D parallax, and musical editing.
+Designed as an **anti-assembly-line creative routing architecture**, not a fixed cookie-cutter template. Every project starts from the song's emotion and the user's exact brief, dynamically combining Japanese anime compositing (**Satsuei / 撮影処理**), onomatopoeia-driven easing, adaptive rendering engines (Python OpenCV/SciPy, Canvas2D/WebGL2, or Blender/I2V hybrid), pixel-locked multi-frame character acting, and strict Anti-PPT verification.
 
 ## Installation / 安装方式
 
@@ -14,24 +14,22 @@ npx skills add saveacd/anime-shoushu-pv
 
 Or download `skills/anime-shoushu-pv/SKILL.md` directly and place it into your agent's skills directory.
 
-## What's Inside / 核心模块
+## Why Not a Cookie-Cutter Pipeline? / 反流水线核心设计
 
-### 1. Adaptive Technique-Selection Matrix (需求路由与技术组合逻辑)
-Automatically selects the best technique stack based on user intent and scene archetype instead of mechanically stacking effects:
-- **抒情/文戏/双向救赎**：8fps (1s3) 静帧留白 + 微表情双向光流中间帧 + 柔和 2.5D 视差 + 体积光与竖排轻小说台词。
-- **高燃/打斗/作画向**：12fps (1s2) 节奏 + 头部模板对齐硬切赛璐珞帧（零重影）+ 动作残影 + 鼓点甩镜/对角线墨斩 + 色差冲击。
-- **黑深残/悬疑/轮回**：1s3 -> 1s1 顿挫切帧 + 瞳孔收缩差分帧 + 负片瞬闪 + 频闪单字印章。
-- **极简黑白点彩 / 全彩电影感 / 快速动态分镜**：分别匹配纸色距离 Alpha Matting、景深分层视差或极速卡点 Animatic 预演方案。
-
-### 2. Core Technology Stack (核心技术库)
-- **Canon Verification & Pixel-Locked Cels**：正史服装/道具交叉考据，底图锁定后仅重绘眼部、手部、衣摆与打击瞬间。
-- **True 2.5D FG/BG Layering**：前景 Alpha Matting 抠图 + `cv2.inpaint(INPAINT_TELEA)` 背景遮挡补绘，背景 `0.76x` 稳定视差，前景 `1.00x` 叠加物理形变。
-- **TPS + Verlet Physics & Pencil Boil**：`RBFInterpolator` 薄板样条网格形变 + 音频频谱通量（STFT Spectral Flux）驱动的 2D Verlet 弹簧阻尼物理 + 8fps 手绘线条抖动。
-- **Zero-Ghosting Motion Routing**：微表情用双向 Farneback 光流；大跨度披风/奔跑用 `cv2.matchTemplate` 头部对齐 + 1 帧硬切赛璐珞帧。
-
-### 3. Pro-Grade Editing & Anti-PPT QC (专业剪辑技法与质检)
-- **剪辑与镜头语言**：匹配剪辑（Match Cut）、甩镜（Whip Pan）、对角线墨斩擦除、快门条转场、三次 Bézier 镜头变速曲线、景别节奏编排与故事化动能文字。
-- **强制反 PPT 质检**：导出关运镜/去粒子的人物表演核查图、4 联分层证明图，并用 `ffmpeg -v error -i output.mp4 -f null -` 做零报错全码流核验。
+1. **Adaptive Archetype & Engine Routing（需求诊断与多引擎路由）**：
+   - 不固定默认画风、字幕条或转场模板，按 **叙事催泪 / 高燃作画 / V家文字PV / 黑深残轮回 / 极简黑白点彩 / 全彩剧场版 / 快速 Animatic** 七类形态动态组合最适用的渲染引擎与技法。
+   - 明确**作画与摄影的分工**：有机表演（眨眼、微表情、牵手、转头、披风/水流）走多帧差分原画；刚体运动、2.5D 视差、打光与缓动曲线交给确定性代码合成。
+2. **Authentic Japanese Anime Satsuei（日系商业动画“撮影処理”技法库）**：
+   - **透过光（T-Light）**：背景高光向人物轮廓柔和溢色，把角色和场景融进同一片光影与空气。
+   - **色トレス（彩色线稿处理）**：逆光/魔法/黄昏边缘线稿柔和着色，彻底摆脱廉价纯黑贴纸感。
+   - **空气远近与 Para 渐变（グラデ掛け）**：前/中/背景分层次叠加环境光渐变与对比度衰减。
+   - **高光柔焦（Diffusion）、径向模糊（Radial Blur）与线画/涂色分离**：支持非破坏性全局情绪调色与自然电影质感。
+3. **Onomatopoeia Easing & Cut Grammar（拟声词缓急与专业剪辑文法）**：
+   - 用物理听感定义速度曲线：`Snap（シュッ）`、`Float（ふわっ）`、`Impact + Overshoot（ドンッ）`、`Dead-Stop（ピタッ，静与动骤停反差）`。
+   - 组合匹配剪辑（Match Cut）、甩镜（Whip Pan）、对角线墨斩、快门条转场、景别节奏与 JIZURA 动能文字。
+4. **Zero-Ghosting Motion & Anti-PPT QC（零重影运动路由与强制质检）**：
+   - 小位移微表情用双向 Farneback 光流；大跨度披风/奔跑用 `cv2.matchTemplate` 头部对齐 + 1 帧硬切赛璐珞帧 + 动作残影。
+   - 强制输出关运镜/去粒子的人物表演核查图、4 联真分层证明图，并用 `ffmpeg -v error -i output.mp4 -f null -` 做零报错全码流核验。
 
 ## License
 
