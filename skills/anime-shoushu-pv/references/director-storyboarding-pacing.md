@@ -29,3 +29,13 @@ Seasoned anime directors and top Bilibili/Niconico hand-drawn PV creators build 
 ## 5. Storyboarding Discipline (防“画完图才发现节奏垮了”)
 
 - **Time-Allocation Guardrail**: Never spend 90% of effort polishing isolated illustrations while leaving editing/pacing rushed. Lock exact cut timestamps on the audio waveform first, verify the beat map and emotional arc, and invest multi-frame cel budgets strictly where the song's emotional peaks demand them.
+
+## 6. Canon Restraint, Group Staging & Minimalist Japanese Editorial Typography
+
+- **Zero Invented Faces for Unillustrated Canon Characters**: For characters who have no official anime/game character sheet (e.g., novel-only mentors, relatives, or veiled royals), never invent generic AI anime faces. Stage them strictly through **hands-only close-ups, over-the-shoulder (OTS) foreground silhouettes, or veiled/back-view framing**.
+- **Lore-Exact Restraint & Silent Visual Echoes**: Respect exact canon distinctions (never conflate distinct timelines or corrupted forms with living IF routes). When showing an IF echo or parallel fate, let a **silent visual juxtaposition** speak—never stamp clunky explanatory narration (like "平行世界") over the frame.
+- **Group Shot V-Depth Rule**: Never crowd 5+ tiny characters onto one flat horizontal row (causes severe face distortion). Stage group shots in **closer 3-4 character V-depth formations** so every face occupies enough screen area for razor-sharp hand-drawn detail.
+- **OTS Depth & Clean Negative Space**: Replace stiff side-by-side "standing in a room" shots with **Over-the-Shoulder (OTS) foreground framing** (e.g., soft foreground shoulder/hair framing the focal character by a sunlit window), and keep finale backgrounds airy and clean (never clutter behind a smiling close-up with dense brick grids).
+- **Minimalist Transparent Japanese PV Typography**:
+  - Avoid heavy opaque title boxes, cringey fan-slogan banners, or intrusive mid-song black/diagonal chapter ribbons that interrupt emotional flow.
+  - Use **wide-tracked transparent editorial typography** floating over the artwork with only a subtle paper-colored halo behind the letters (e.g., wide-spaced English title / clean Chinese title / thin divider rule / song & creator credit such as `Sincerely  /  Presented by <creator>`).

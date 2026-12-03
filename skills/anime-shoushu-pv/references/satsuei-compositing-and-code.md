@@ -47,4 +47,19 @@ Replace robotic linear interpolation with physical sound-feel curves (`u` in `[0
 4. **High-Speed Rendering Optimization**:
    - Cache fixed-point remap tables with `cv2.convertMaps(grid_x + dx, grid_y + dy, cv2.CV_16SC2)` keyed by `(f_q, step8 % 4, tps_amp)`.
    - Use fast `uint16` alpha compositing `((bg * (255 - a) + fg * a + 127) >> 8)` instead of full-frame `float32` allocations.
-   - Restrict lyric bar, left vertical quote, and watermark alpha compositing strictly to their active pixel ROIs (3x-4x faster full-song renders).
+   - Restrict lyric bar, vertical quote, and watermark alpha compositing strictly to their active pixel ROIs (3x-4x faster full-song renders).
+
+## 4. Surgical Single-Character Replacement & Transparent Paper-Halo Titles
+
+### Surgical Single-Character Replacement (局部高精度无痕换人法)
+When the user approves most characters in a multi-character frame and requests redrawing **only one character** (or when prior references are on disk rather than attached):
+1. Generate ONLY the target character in the matching screen region on completely blank warm paper (`#F6F4EF`), matching the base image's exact pencil weight and scale.
+2. **Paper White-Point Normalization**: Sample median clean paper BGR from both base (`p_base`) and new character (`p_new`), and scale `new_f = clip(new * (p_base / p_new), 0, 255)`.
+3. **Solid Interior + Crisp Outer-Stroke Matte**:
+   - Compute Euclidean distance `dist` from `p_base` strictly inside the target half (zero out unused half/corners so paper grain never bleeds).
+   - Close outer ink contours (`cv2.morphologyEx(..., cv2.MORPH_CLOSE)` + seal bottom edge) and run `cv2.floodFill` from outer corners to build a solid opaque `interior` body mask (prevents background characters from showing through hair/armor).
+   - Combine `alpha = np.maximum(blur(interior), clip((dist - 22.0) / 22.0, 0, 1))` so fine outer strokes (ahoge, wispy hair) survive with zero paper-patch noise.
+4. **Tight Contour Erasure & Composite**: Erase ONLY the old character on the base image using a tight polygon following adjacent characters' exact collar/shoulder boundaries (soft feathered with subtle paper grain), warp the replacement into position, blend, and **always inspect via `view_file`** before rendering.
+
+### Minimalist Transparent Paper-Halo Title Overlay
+- Instead of opaque title rectangles, draw a soft vertical paper-tone alpha gradient (`a = int(145 * max(0, 1 - (|dy|/68)^1.6))` in `#F6F4EF`) behind wide-tracked editorial typography (`GARDEN OF AVALON` / main title / 1px accent hairline / `Song  /  Presented by <creator>`), returning only the tight active ROI for zero-edge floating legibility.

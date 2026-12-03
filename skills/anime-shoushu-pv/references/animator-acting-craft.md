@@ -38,3 +38,10 @@ Solo hand-drawn PV creators achieve rich acting with 3-5 pixel-locked differenti
 - **1s3 (8fps / 3コマ打ち)**: Default for quiet dialogue, breathing holds, atmospheric drifts, and pencil boil. Gives unmistakable hand-drawn anime texture.
 - **1s2 (12fps / 2コマ打ち)**: Standard for running, cape billows, blizzard/sakuga bursts, and rhythmic musical acting.
 - **1s1 (24fps / 1コマ打ち)**: Reserved strictly for explosive impacts, whip pans, strobe horror shocks, and rapid camera speed-ramps.
+
+## 7. Anti-AI-Slop Hand-Drawn Audit & Style-vs-Identity Separation (去AI味质检与风格/角色隔离)
+
+- **0.3mm Mechanical-Pencil Craft Standard**: When targeting pure hand-drawn manga/pencil style, enforce clean flat warm off-white paper (`#F6F4EF`), delicate 0.3mm graphite linework with subtle 3D volume crosshatching, crisp individual hair strands, mature theatrical head-to-body proportions (7-7.5 heads), and strictly restrained spot-color whispers (e.g., faint emerald iris or pale gold blade). Reject plastic AI digital coloring, glowing fog, tilted sketchbook borders, or genga peg-holes.
+- **Tone-Matched Acting (禁止违和热血脸)**: Match facial acting and line style to the scene's emotional register. Reverent or solemn milestones (e.g., drawing a destined sword in silence) demand calm, resolute eyes and drifting wind—never screaming shonen grimaces or thick black comic speedlines.
+- **Style Reference vs. Character Identity Guardrail**: When passing a user-uploaded drawing in `image_references` to match its pencil precision, explicitly separate **style** from **character identity** in the prompt (state *"matching line weight and shading precision ONLY; NOT the reference character's face/crown/hair/costume"*). Otherwise the generator will bleed the reference character's eyes, bangs, or costume onto a different character or younger era.
+- **Mandatory Pre-Render Frame Audit**: Visually inspect every newly generated image via `view_file` BEFORE wiring it into the render pipeline. Reject and redraw immediately if anatomy, facial likeness, hair silhouette, or line precision drops below the project's benchmark.
